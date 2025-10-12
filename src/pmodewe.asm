@@ -11,17 +11,6 @@ STACKLEN        = 40h       ; Stub stack size in para - KEEP THIS 40h OR ABOVE!
 PMWVER_MAJOR    = 1
 PMWVER_MINOR    = 34
 
-OPENTYPE        = 1
-VARTYPE         = 1
-;DEBUG           = 1
-
-;PMW1UNCOMP      = 1
-LOADLE          = 1
-LOADPMW1        = 1
-
-INT33           = 1
-INT1B           = 1
-
 EXTMAX          = 7fffffffh
 LOWMIN          = 00000h
 PM_PMSTACKLEN   = 80h
