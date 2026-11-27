@@ -16,6 +16,10 @@
 
 # Executables
 *.exe
+*.com
+
+# Watcom error files
+*.err
 
 # Exclusions
 !bin/*.*
