@@ -2,8 +2,25 @@
 #include <stdlib.h>
 #include <string.h>
 #include <env.h>
+#include <ctype.h>
+#include <io.h>
+#include <conio.h>
 
-#include "..\pmwver.h"
+#include "pmwver.h"
+
+void exiterr(unsigned int errnum,unsigned char *errordata);
+int findfilename(unsigned int numargs,char *args[]);
+int checkswitch(unsigned char sw,unsigned int numargs,char *args[]);
+int detectexeformat(FILE *efp);
+void usage(void);
+void info(void);
+void copy(FILE *dfp,FILE *sfp,unsigned int numbytes);
+void opentempfiles(int force);
+void quit(unsigned int errnum);
+void spinner();
+void getenvpath(unsigned char *cep);
+void bind(int t,FILE *efp,FILE *tfp,FILE *stubfp,int st);
+void unbind(int t,FILE *efp,FILE *tfp);
 
 #define T_STUBEXE 1
 #define T_EXE 2
@@ -32,7 +49,7 @@ FILE *fp,*tempfp,*newstubfp,*tempfp2;
 unsigned int spc;
 unsigned char spinc[5]="|/-\\";
 
-unsigned int *p=0x46c;
+unsigned int *p=(unsigned int*)0x46c;
 
 char tpath[_MAX_PATH];
 
@@ -84,7 +101,7 @@ unsigned char *errorstrings[]={"Error Reading File!",
                                "Unable To Locate MZ Signature In Stub!",
                                "Compressed Executables Cannot Be Modified!"};
 
-main(int argc, char *argv[])
+int main(int argc, char *argv[])
 {
 gargc=argc;
 for(c=0;c<argc;c++) gargv[c]=argv[c];
@@ -207,9 +224,9 @@ if(checkswitch('R',argc,argv)){
     remove(exefilename);
     if(rename(tempfilename2,exefilename)) exiterr(E_EXISTS,NULL);
     cprintf("\x08\x08û\r\n");
-    quit(0);
+    return 0;
 }
-quit(1);
+return 1;
 }
 
 void opentempfiles(int force){
@@ -219,7 +236,7 @@ exefilename=&gargv[c][2];
 srand(p[0]);
 d=rand();
 sprintf(buf,"%3d",d);
-buf[3]=NULL;
+buf[3]=0;
 if(c=checkswitch('D',gargc,gargv) || force==1){
     _splitpath(exefilename,drive,dir,file,ext);
     _makepath(tempfilename,drive,dir,"$$PMWB$$",buf);
@@ -231,7 +248,7 @@ else{
 c=rand();
 if(c==d) c++;
 sprintf(buf,"%3d",c);
-buf[3]=NULL;
+buf[3]=0;
 if(c=checkswitch('D',gargc,gargv) || force==1){
     _splitpath(exefilename,drive,dir,file,ext);
     _makepath(tempfilename2,drive,dir,"$$PMWB$$",buf);
@@ -503,7 +520,7 @@ if(exetype==T_STUBEXE || exetype==T_PROEXE){
 printf("\n");
 }
 
-spinner()
+void spinner()
 {
 cprintf("\x08\x08%c]",spinc[spc]);
 if(spc<3) spc++;

@@ -4,8 +4,11 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <conio.h>
 #include <string.h>
+#include <ctype.h>
 #include <i86.h>
+#include <dos.h>
 #include "pmwsetup.h"
 
 #define _NOCURSOR      0
@@ -22,8 +25,10 @@ void textattr(unsigned int);
 void mputstring(unsigned char *);
 void mputstringc(unsigned char *,unsigned int);
 void mputch(unsigned char);
+int getkey();
 
 void error(unsigned int);
+void usage(void);
 void printselections(unsigned int);
 void printvalues(unsigned int);
 void getvars(void);
@@ -31,7 +36,8 @@ void putvars(void);
 unsigned getstring(unsigned char *,unsigned int);
 void quit(void);
 void printnotes(unsigned int);
-
+void process_switches(unsigned int numargs, char *args[]);
+void statusp(void);
 
 /*北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北
   DATA
@@ -111,8 +117,9 @@ unsigned char buf[64],*ptr,*nameptr,*scr;
 unsigned char spbuf[256];
 unsigned int x,y,ch,c;
 unsigned int vars[20],l,q;
-unsigned short atime,adate;
+unsigned int atime,adate;
 
+#pragma pack(1)
 struct cfg{
 unsigned char pagetables;  	// number of page tables under VCPI
 unsigned short selectors;   // max selectors under VCPI/XMS/raw
@@ -419,7 +426,7 @@ if(k==27) c=0xffff;
 return c;
 }
 
-getkey()
+int getkey()
 {
 int ck1,ck2;
 ck1=getch();
@@ -545,7 +552,7 @@ printf("/Q              Quiet mode (no status messages during processing)\n");
 
 }
 
-process_switches(unsigned int numargs, char *args[])
+void process_switches(unsigned int numargs, char *args[])
 {
 unsigned int w=0;
 q=checkswitch('Q',numargs,args);
@@ -696,7 +703,7 @@ if(w!=0){
 return;
 }
 
-statusp(void)
+void statusp(void)
 {
 if(q==0) printf("\n- Working with %s\n",strupr(nameptr));
 }
