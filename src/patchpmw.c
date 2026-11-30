@@ -116,6 +116,9 @@ main(int argc, char *argv[])
     *(short*)&header[0x16] += extra_paragraphs; // CS
     *(short*)&header[0x0E] += extra_paragraphs; // SS
 
+    // remove Turbo Link version tag
+    header[0x1F] = 0x00;
+
     memset(padding, 0, sizeof(padding));
 
     //TODO: We should check results of fwrite, malloc, etc.
