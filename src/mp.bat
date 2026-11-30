@@ -1,13 +1,13 @@
 @echo off
 
-rem Compile the source (tested with Turbo Assembler 4.0 by Borland).
-tasm /t /ml /m2 /zn /q pmodew
+rem Compile the source (tested with Turbo Assembler 4.0 or 4.1 by Borland).
+tasm /la /t /ml /m2 /zn /q pmodew
 IF ERRORLEVEL 1 goto quit
-tasm /t /ml /m2 /zn /q pmodewk
+tasm /la /t /ml /m2 /zn /q pmodewk
 IF ERRORLEVEL 1 goto quit
 
-rem Link the executable (tested with Turbo Link 6.10 by Borland).
-tlink /3 /x pmodew pmodewk,pmodewl.exe
+rem Link the executable (tested with Turbo Link 6.10 or 7.10 by Borland).
+tlink /3 /x /s pmodew pmodewk,pmodewl.exe
 IF ERRORLEVEL 1 goto quit
 
 rem Pack the executable using aPACK v1.00 by Jibz (NOT an older version).

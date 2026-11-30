@@ -21,6 +21,9 @@
 # Watcom error files
 *.err
 
+# Turbo assembler listing files
+*.lst
+
 # Exclusions
 !bin/*.*
 

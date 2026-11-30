@@ -46,9 +46,9 @@ using [UPX](https://github.com/upx/upx).
 
 To compile PMODE/W extender stub and the tools, you need:
 
-- `tasm.exe` and `tlink.exe` from Turbo Assembler **4.0** for DOS.
-- `apack.exe` from aPACK v1.00 ((original)[https://ibsensoftware.com/products_aPACK.html]
-  / (portable)[https://github.com/pts/apack1p]).
+- `tasm.exe` and `tlink.exe` from Turbo Assembler 4.0 or 4.1 for DOS. [TASM 4.1](https://github.com/zajo/TASM/)
+- `apack.exe` from aPACK v1.00 ([original](https://ibsensoftware.com/products_aPACK.html)
+  / [portable](https://github.com/pts/apack1p)).
 - Watcom C or [OpenWatcom](https://github.com/open-watcom/open-watcom-v2).
 
 PMODE/W is Copyright &copy; 1994-2023, Charles Scheffold and Thomas Pytel.
